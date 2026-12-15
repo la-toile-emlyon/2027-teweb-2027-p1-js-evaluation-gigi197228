@@ -23,6 +23,17 @@
           <li><a href="">Contact</a></li>
         </ul>
       </nav>
+
+<!-- NOUVEAU : compteur de favoris -->
+      <p class="favorites-info" style="color: red; font-weight: bold;">
+        <i class="fa-solid fa-heart" aria-hidden="true"></i>
+        Favoris : <span id="favorites-count">0</span>
+      </p>
+<!-- Ce bloc compteur de favoris veut dire
+ Affiche dans un paragraphe (p) stylé par la classe favorites-info un petit cœur plein puis le mot "Favoris :"
+ suivi d'un nombre (0 au départ) placé dans un <span> identifié favorites-count, pour que JavaScript puisse
+  retrouver ce nombre et le changer à chaque ajout ou retrait d'un favori. » -->
+  
     </div>
   </header>
 
@@ -41,7 +52,8 @@
         <h2 id="catalog-title">Les smartphones</h2>
       </div>
 
-      <section class="controls hidden" aria-label="Filtres et recherche des produits">
+      <section aria-label="Filtres et recherche des produits">
+        <!-- class="controls hidden" -->
         <div class="control-group">
           <label for="sort-products">Trier les produits</label>
           <select id="sort-products" name="sort">
@@ -145,3 +157,7 @@
   </footer>
 </body>
 </html>
+
+
+
+
