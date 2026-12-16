@@ -1,21 +1,15 @@
 const folderName = "smartphones";
 let products;
 
-let favorites = [];
+document.getElementById("favorites-count").textContent = numberOfItems();
+// let favorites = [];
 // Pour stocker les favoris dans un tableau
-// let favorites = []; est un sac vide. Chaque fois qu'on aime un produit, on y glisse son numéro (id)
+// let favorites = []; est un tableau vide. Chaque fois qu'on aime un produit, on y glisse son numéro (id)
 // Il doit être en dehors de la fonction createProductCard, sinon il serait recréé vide à chaque carte
 
 fetch(`data/${folderName}/products.json`).then(res => res.json()).then(data => {
   console.log(data);
   products = data.products;
-
-  // ---------------Remarque---------------------------
-  // Je me suis aidée de Claude car compte tenu de ce que j'ai intégré
-  // je n'aurais pas été capable de faire l'ensemble de ce qui a été demandé.
-  // Par contre, j'ai essayé de comprendre ce que j'écrivais et c'est pour cela qu'il y a beaucoup de commentaires
-  // Merci pour ta compréhension Gaétane!!
-  // ---------------Remarque---------------------------
 
 // Ecrivez ici le code à exécuter pour afficher les produits dans la page HTML
 console.log("lien avec html fait");
@@ -35,12 +29,13 @@ console.log(produit);
 // 2) Création de la fonction createProductCard(product)
 // cf ligne 87 index.html: <article class="product-card">
 // cf ligne 106 index.html: <div class="favorite-button-wrapper hidden"> (Boutton des favoris)
-
+ // <a href="product.html" class="product-link">
   function createProductCard(product) {
     
     let carte = `<article class="product-card">
     
-  <a href="product.html" class="product-link">
+ 
+  <a href="product.html?id=${product.id}" class="product-link">
 
     <div class="product-image">
       <img src="${product.thumbnail}" alt="${product.title}">
@@ -67,7 +62,7 @@ console.log(produit);
       <i class="fa-solid fa-heart hidden" aria-hidden="true"></i>
     </button>
   </div>
-
+<button class="button button-primary cart-button" type="button">Ajouter au panier</button>
 </article>`;
 
 conteneurProduits.insertAdjacentHTML("beforeend", carte);
@@ -109,18 +104,58 @@ const bouton = derniereCarte.querySelector(".favorite-button");
 // cherche le premier élément qui porte la classe favorite-button (le bouton en forme de cœur)
 // et range-le dans une variable appelée bouton, pour pouvoir ensuite lui ajouter le clic
 
-bouton.addEventListener("click", () => {
-  derniereCarte.classList.toggle("is-favorite");
-});
-// On dit au bouton : « Quand quelqu'un t'appuie dessus, fais ce qui est écrit entre les accolades »
-// Toggle veut dire interrupteur : si l'étiquette is-favorite n'est pas sur la boîte, on la met sur la boîte
-// Si elle y est déjà, on l'enlève
-// Le CSS voit l'étiquette et change le cœur
-}
+// Favorite est la boîte où je vais ranger les numéros de téléphones que je like
+// Quand je clique sur le coeur il se passe les choses suivantes:
+// bouton.addEventListener("click", () => {
+//   // A chaque clic sur le bouton cœur, le code qui suit s'exécute
 
+//   if (favorites.includes(product.id)) {
+// // on vérifie si le numéro de ce téléphone est déjà dans le tableau des favoris
+
+//     favorites = favorites.filter(id => id !== product.id);
+// // Si oui, arde dans les favoris tous les numéros, sauf celui du téléphone sur lequel je viens de cliquer
+
+//   } else {
+// //  Sinon, cette ligne introduit ce qu'il faut faire si le numéro n'y est pas
+
+//     favorites.push(product.id);
+// // Ajoute alors le numéro à la fin du tableau
+//   }
+
+//   derniereCarte.classList.toggle("is-favorite");
+// // On ajoute la classe is-favorite à la carte, ou on la retire si elle l'a déjà
+// // ce qui change l'apparence du cœur
+
+//   document.getElementById("favorites-count").textContent = favorites.length;
+// // On écrit dans le compteur du haut de la page le nombre de favoris
+// });
+
+// derniereCarte.classList.toggle("is-favorite", favorites.includes(product.id));
+// // à la création de la carte, on lui donne la classe is-favorite seulement si son numéro est dans les favoris
+// }
+bouton.addEventListener("click", () => {
+  if (findItem(product.id).length > 0) {
+    removeItem(product.id);   // déjà noté : on l'efface
+  } else {
+    addItem(product);         // pas encore noté : on l'ajoute
+  }
+  derniereCarte.classList.toggle("is-favorite");
+  document.getElementById("favorites-count").textContent = numberOfItems();
+});
+
+// À la création de la carte : cœur plein si le produit est dans le carnet
+derniereCarte.classList.toggle("is-favorite", findItem(product.id).length > 0);
+
+derniereCarte.querySelector(".cart-button").addEventListener("click", () => {
+  addToCart(product);
+  alert(`${product.title} ajouté au panier`);
+});
+  }
 // 3) Création de la boucle for each et appel de la fonction
 products.forEach((product) => {
+// On parcourt la liste des téléphones un par un
   createProductCard(product)
+// On fabrique et on affiche la carte du téléphone en cours
 });
 
 // Fonctionnalités avancées
@@ -164,6 +199,6 @@ menuDeTri.addEventListener("change", () => {
     // Pour chaque produit de la liste triée, fabrique sa carte avec createProductCard et pose-la sur la page
 });
 
-console.log(favorites);
+// console.log(favorites);
 
 });

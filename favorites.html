@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes favoris — La Toile</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="storage.js" defer></script>
+  <script src="favorites.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container flex align-center space-between">
+      <a class="brand-logo" href="index.html">la toile<span>.</span></a>
+      <a href="index.html">Accueil</a>
+      <p>Favoris : <span id="favorites-count">0</span></p>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Mes favoris</h1>
+    <p id="empty-message">Vous n'avez pas encore de favoris.</p>
+    <section id="favoritesContainer" class="products flex flex-wrap"></section>
+  </main>
+</body>
+</html>
